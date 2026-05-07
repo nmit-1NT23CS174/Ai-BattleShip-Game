@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Battleship - Human vs Machine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Terminal Boot Sequence Overlay -->
+    <div id="bootSequence" class="boot-sequence">
+        <div class="terminal-text">
+            <p>> INITIATING TACTICAL UPLINK...</p>
+            <p>> CONNECTING TO SATELLITE NETWORK...</p>
+            <p>> BYPASSING SECURITY PROTOCOLS...</p>
+            <p>> SYNCING BATTLESHIP AI v4.0...</p>
+            <p class="blink-cursor">> LINK ESTABLISHED.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>AI Battleship <span class="highlight">4x4</span></h1>
+            <p>Race against the Machine! Both grids are identical. First to sink the ship (1 cell) wins.</p>
+        </header>
+
+        <div class="controls">
+            <select id="difficultySelect" class="difficulty-select">
+                <option value="hard">Hard (Monte Carlo Search)</option>
+                <option value="medium">Medium (Hunt & Target)</option>
+                <option value="easy">Easy (Random)</option>
+            </select>
+            <button id="deployBtn" class="btn primary">Deploy Fleet</button>
+            <button id="revealBtn" class="btn secondary" disabled>Reveal Ships</button>
+        </div>
+
+        <div class="status-panel">
+            <div id="gameStatus" class="status-text">Click 'Deploy Fleet' to begin!</div>
+            <div class="score-board">
+                <div class="score">Player: <span id="playerScore">0</span>/1</div>
+                <div class="score">AI: <span id="aiScore">0</span>/1</div>
+            </div>
+        </div>
+
+        <div id="analyticsPanel" class="analytics-panel">
+            <h3>Algorithm Performance Analytics</h3>
+            <table class="analytics-table">
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Games Played</th>
+                        <th>Avg Turns to Win</th>
+                    </tr>
+                </thead>
+                <tbody id="analyticsBody">
+                    <tr><td>Hard (Monte Carlo)</td><td id="stat-hard-games">0</td><td id="stat-hard-avg">-</td></tr>
+                    <tr><td>Medium (Hunt & Target)</td><td id="stat-medium-games">0</td><td id="stat-medium-avg">-</td></tr>
+                    <tr><td>Easy (Random)</td><td id="stat-easy-games">0</td><td id="stat-easy-avg">-</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="boards-container">
+            <div class="grid-section">
+                <h2>Target Grid (Attack AI)</h2>
+                <div id="targetGrid" class="grid"></div>
+            </div>
+            
+            <div class="grid-section">
+                <h2>Defense Grid (AI Attacks You)</h2>
+                <div id="defenseGrid" class="grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explanation Modal -->
+    <div id="explanationModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modalTitle">Opponent AI Wins!</h2>
+            <p id="modalDescription" class="modal-desc"></p>
+            <div class="trace-log-container">
+                <ul id="aiTraceLog" class="trace-log"></ul>
+            </div>
+            <button id="closeModalBtn" class="btn primary">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
